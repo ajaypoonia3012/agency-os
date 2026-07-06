@@ -15,6 +15,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
+import com.example.agencyos.core.common.coroutines.DispatcherProvider
+import com.example.agencyos.core.common.coroutines.DefaultDispatcherProvider
+
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class AppModule {
@@ -24,6 +27,12 @@ abstract class AppModule {
     abstract fun bindMigrationManager(
         defaultMigrationManager: DefaultMigrationManager
     ): MigrationManager
+
+    @Binds
+    @Singleton
+    abstract fun bindDispatcherProvider(
+        defaultDispatcherProvider: DefaultDispatcherProvider
+    ): DispatcherProvider
 
     companion object {
 

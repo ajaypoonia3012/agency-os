@@ -10,7 +10,8 @@
 /.idea/libraries
 /.idea/navigation
 .DS_Store
-/build
+build/
+.kotlin/
 /captures
 .externalNativeBuild
 .cxx

@@ -16,7 +16,13 @@ data class BrandConfig(
 
     private fun parseColor(hex: String, default: Color): Color {
         return try {
-            Color(android.graphics.Color.parseColor(hex))
+            val cleanHex = hex.removePrefix("#")
+            val colorLong = cleanHex.toLong(16)
+            if (cleanHex.length == 6) {
+                Color(colorLong or 0xFF000000)
+            } else {
+                Color(colorLong)
+            }
         } catch (e: Exception) {
             default
         }

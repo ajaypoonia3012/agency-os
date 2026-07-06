@@ -38,6 +38,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -47,6 +48,13 @@ dependencies {
     implementation(project(":core:security"))
     implementation(project(":core:ui"))
     implementation(project(":core:database"))
+    implementation(project(":core:sync"))
+    implementation(project(":core:preferences"))
+    implementation(project(":core:files"))
+
+    // Feature modules
+    implementation(project(":features:auth"))
+    implementation(project(":features:company"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))

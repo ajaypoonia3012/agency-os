@@ -42,3 +42,7 @@ include(":core:database")
 include(":core:sync")
 include(":core:preferences")
 include(":core:files")
+
+// Feature modules
+include(":features:auth")
+include(":features:company")
