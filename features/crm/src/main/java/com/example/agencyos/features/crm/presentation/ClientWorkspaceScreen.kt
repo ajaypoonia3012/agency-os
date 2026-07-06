@@ -36,21 +36,28 @@ import com.example.agencyos.features.crm.domain.model.Client
 import com.example.agencyos.features.crm.domain.model.ClientContact
 import com.example.agencyos.features.crm.domain.model.LeadStage
 
+import com.example.agencyos.features.project.presentation.ProjectViewModel
+import com.example.agencyos.features.project.presentation.ProjectsTabContent
+import com.example.agencyos.features.project.presentation.TasksTabContent
+
 @Composable
 fun ClientWorkspaceScreen(
     viewModel: ClientWorkspaceViewModel,
+    projectViewModel: ProjectViewModel,
     clientId: Long,
     modifier: Modifier = Modifier
 ) {
     val clientState by viewModel.clientState.collectAsState()
     val timelineState by viewModel.timelineState.collectAsState()
     val contactsState by viewModel.contactsState.collectAsState()
+    val projects by projectViewModel.projectsState.collectAsState()
 
     var selectedTabIndex by remember { mutableStateOf(0) }
-    val tabNames = listOf("Overview", "Contacts", "Timeline", "Projects", "Invoices")
+    val tabNames = listOf("Overview", "Contacts", "Timeline", "Projects", "Tasks", "Invoices")
 
     LaunchedEffect(clientId) {
         viewModel.loadWorkspace(clientId)
+        projectViewModel.loadProjectsForClient(clientId)
     }
 
     Box(
@@ -99,8 +106,36 @@ fun ClientWorkspaceScreen(
                                     viewModel.logActivity(ActivityType.NOTE, content)
                                 }
                             )
-                            3 -> Text("Projects Module - Reserve Space (Phase 4 Injection Point)", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.align(Alignment.Center))
-                            4 -> Text("Invoices Module - Reserve Space (Phase 5 Injection Point)", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.align(Alignment.Center))
+                            3 -> ProjectsTabContent(
+                                clientId = clientId,
+                                viewModel = projectViewModel,
+                                onProjectClick = { projectId ->
+                                    projectViewModel.loadProjectWorkspace(projectId)
+                                    selectedTabIndex = 4
+                                }
+                            )
+                            4 -> {
+                                val activeProjState by projectViewModel.activeProjectState.collectAsState()
+                                when (val activeProj = activeProjState) {
+                                    is UiState.Success -> {
+                                        TasksTabContent(
+                                            projectId = activeProj.data.id,
+                                            viewModel = projectViewModel
+                                        )
+                                    }
+                                    else -> {
+                                        if (projects.isNotEmpty()) {
+                                            LaunchedEffect(projects) {
+                                                projectViewModel.loadProjectWorkspace(projects.first().id)
+                                            }
+                                            CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                                        } else {
+                                            Text("Please create a project in the Projects tab first.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.align(Alignment.Center))
+                                        }
+                                    }
+                                }
+                            }
+                            5 -> Text("Invoices Module - Reserve Space (Phase 5 Injection Point)", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.align(Alignment.Center))
                         }
                     }
                 }

@@ -34,6 +34,7 @@ dependencies {
     implementation(project(":core:database"))
     implementation(project(":core:preferences"))
     implementation(project(":core:files"))
+    implementation(project(":features:project"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
