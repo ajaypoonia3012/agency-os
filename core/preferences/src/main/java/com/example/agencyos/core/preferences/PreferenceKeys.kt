@@ -1,0 +1,15 @@
+package com.example.agencyos.core.preferences
+
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+
+object PreferenceKeys {
+    val SESSION_USER_ID = longPreferencesKey("session_user_id")
+    val ACTIVE_COMPANY_ID = longPreferencesKey("active_company_id")
+    val DARK_MODE_ENABLED = booleanPreferencesKey("dark_mode_enabled")
+    val LANGUAGE_LOCALE = stringPreferencesKey("language_locale")
+    val BIOMETRICS_ENABLED = booleanPreferencesKey("biometrics_enabled")
+    val PIN_HASH = stringPreferencesKey("pin_hash")
+    val PASSCODE_ENABLED = booleanPreferencesKey("passcode_enabled")
+}
