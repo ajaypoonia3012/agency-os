@@ -8,6 +8,7 @@ import com.example.agencyos.core.database.dao.AuditLogDao
 import com.example.agencyos.core.database.dao.CompanyDao
 import com.example.agencyos.core.database.dao.UserDao
 import com.example.agencyos.core.database.dao.ClientDao
+import com.example.agencyos.core.database.dao.ProjectDao
 import com.example.agencyos.core.database.entity.AuditLogEntity
 import com.example.agencyos.core.database.entity.CompanyEntity
 import com.example.agencyos.core.database.entity.UserEntity
@@ -21,6 +22,15 @@ import com.example.agencyos.core.database.entity.CustomFieldEntity
 import com.example.agencyos.core.database.entity.CustomFieldValueEntity
 import com.example.agencyos.core.database.entity.FollowUpEntity
 import com.example.agencyos.core.database.entity.DocumentCategoryEntity
+import com.example.agencyos.core.database.entity.ProjectEntity
+import com.example.agencyos.core.database.entity.MilestoneEntity
+import com.example.agencyos.core.database.entity.TaskEntity
+import com.example.agencyos.core.database.entity.CredentialEntity
+import com.example.agencyos.core.database.entity.HostingConfigEntity
+import com.example.agencyos.core.database.entity.DomainEntity
+import com.example.agencyos.core.database.entity.DeliverableEntity
+import com.example.agencyos.core.database.entity.AutomationEntity
+import com.example.agencyos.core.database.entity.EventLogEntity
 
 @Database(
     entities = [
@@ -36,7 +46,16 @@ import com.example.agencyos.core.database.entity.DocumentCategoryEntity
         CustomFieldEntity::class,
         CustomFieldValueEntity::class,
         FollowUpEntity::class,
-        DocumentCategoryEntity::class
+        DocumentCategoryEntity::class,
+        ProjectEntity::class,
+        MilestoneEntity::class,
+        TaskEntity::class,
+        CredentialEntity::class,
+        HostingConfigEntity::class,
+        DomainEntity::class,
+        DeliverableEntity::class,
+        AutomationEntity::class,
+        EventLogEntity::class
     ],
     version = 1,
     exportSchema = false
@@ -47,6 +66,7 @@ abstract class AgencyOSDatabase : RoomDatabase() {
     abstract fun userDao(): UserDao
     abstract fun auditLogDao(): AuditLogDao
     abstract fun clientDao(): ClientDao
+    abstract fun projectDao(): ProjectDao
 
     companion object {
         private const val DATABASE_NAME = "agency_os_db"

@@ -14,6 +14,8 @@ import javax.inject.Singleton
 
 import com.example.agencyos.core.database.dao.ClientDao
 
+import com.example.agencyos.core.database.dao.ProjectDao
+
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
@@ -48,5 +50,11 @@ object DatabaseModule {
     @Singleton
     fun provideClientDao(database: AgencyOSDatabase): ClientDao {
         return database.clientDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideProjectDao(database: AgencyOSDatabase): ProjectDao {
+        return database.projectDao()
     }
 }
