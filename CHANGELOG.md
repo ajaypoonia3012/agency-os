@@ -24,3 +24,16 @@ All notable changes to the AgencyOS project will be documented in this file.
   - Extensible automation engine (Trigger -> Condition -> Action flows).
   - Strongly typed `SystemEvent` flows on `EventBus`.
   - real-time local `NotificationManager` alerts dispatcher.
+
+## [1.0.0-alpha03] - 2026-07-06
+
+### Added
+- Phase 5 Billing, Finance, Documents & Payment Engine:
+  - Normalized database schema for Quotations, Invoices, line items, Payments, Allocations, sequence registers, ledgers, and thermal prints.
+  - Seeding engine for master service categories (Web Dev, SEO, Ads).
+  - Catalog management for standardized services and bundled pricing packages.
+  - Multi-tier invoice calculator supporting GST/SGST/IGST tax rates, rounding, and discount rules.
+  - Quote-to-Invoice migration workflow.
+  - ESC/POS template generator for 58mm/80mm thermal receipt layouts.
+  - Client workspace integration with tab panels for Invoices, Quotations, and Services.
+  - Unit tests verifying ledger balances, tax calculations, and package catalog applications.

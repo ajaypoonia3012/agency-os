@@ -93,5 +93,18 @@ Linked to `credential_types` instead of raw strings.
 - **`workflow_rules`**: Extensible trigger-condition-action workflow rules.
 - **`credential_types`**: Stores standard and custom master credential types (e.g. FTP, SSH, Shopify).
 
+### 8. Billing & Finance Tables (Phase 5)
+- **`quotations`** & **`quotation_items`**: Handles client quotations, estimates, approvals, and conversions.
+- **`invoices`** & **`invoice_items`**: Main invoicing ledger containing line items, discount configurations, and CGST/SGST/IGST breakdown columns.
+- **`payments`** & **`payment_allocations`**: Tracks partial and complete invoice payment records.
+- **`receipts`**: Holds ESC/POS print-ready details for 58mm/80mm receipt printing.
+- **`sequences`**: Configurable document sequence keys for generation rules.
+- **`financial_ledgers`**: General ledger posting records for overall dashboard tracking.
+
+### 9. Service & Package Catalog Tables (Phase 5)
+- **`service_categories`**: Service catalog grouping (e.g., SEO, Development).
+- **`services`**: Normalized master services table containing default price, taxes, and timeline metrics.
+- **`packages`**, **`package_items`**, & **`package_pricings`**: Grouped bundle plans mapped to services for standardized client pitching.
+
 ## Security & Encryption
 For tables containing sensitive details (such as the `credentials` table), we will use an encryption wrapper built on the Android Keystore. Standard database queries will remain fast as only sensitive columns are encrypted in the repository using the `:core:security` package before insertion.

@@ -64,3 +64,18 @@ AgencyOS is built using **Clean Architecture** combined with **MVVM (Model-View-
 
 ### D. Time Logs & Predecessor Dependencies
 - Tasks maintain estimate ranges, running timers, and predecessor-successor dependency blocks to flag blocks in operations.
+
+---
+
+## 5. Billing, Finance & Catalog Engine (Phase 5)
+
+### A. Service & Package Engine
+- Normalizes services (`ServiceEntity`, `ServiceCategoryEntity`) and bundle packages (`PackageEntity`, `PackageItemEntity`, `PackagePricingEntity`) to support repeatable agency sales.
+- Automatically resolves package templates into line items to populate Quotations, Estimates, and Invoices.
+
+### B. Core Billing & Ledger Engine
+- Models invoicing, partial payment tracking, allocations, credit notes, receipts, and automatic sequence generation.
+- Computes multi-level taxes (GST/SGST/IGST), flat/percentage discounts, and rounding formulas.
+
+### C. POS Printing Engine
+- Formats ESC/POS receipts (58mm/80mm) and generates templates ready for local thermal printers.

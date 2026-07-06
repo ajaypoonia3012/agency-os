@@ -57,4 +57,16 @@ object DatabaseModule {
     fun provideProjectDao(database: AgencyOSDatabase): ProjectDao {
         return database.projectDao()
     }
+
+    @Provides
+    @Singleton
+    fun provideFinanceDao(database: AgencyOSDatabase): com.example.agencyos.core.database.dao.FinanceDao {
+        return database.financeDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideCatalogDao(database: AgencyOSDatabase): com.example.agencyos.core.database.dao.CatalogDao {
+        return database.catalogDao()
+    }
 }

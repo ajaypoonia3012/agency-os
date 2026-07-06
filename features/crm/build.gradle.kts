@@ -35,6 +35,7 @@ dependencies {
     implementation(project(":core:preferences"))
     implementation(project(":core:files"))
     implementation(project(":features:project"))
+    implementation(project(":features:finance"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))

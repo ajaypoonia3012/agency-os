@@ -39,11 +39,16 @@ import com.example.agencyos.features.crm.domain.model.LeadStage
 import com.example.agencyos.features.project.presentation.ProjectViewModel
 import com.example.agencyos.features.project.presentation.ProjectsTabContent
 import com.example.agencyos.features.project.presentation.TasksTabContent
+import com.example.agencyos.features.finance.presentation.FinanceViewModel
+import com.example.agencyos.features.finance.presentation.InvoicesTabContent
+import com.example.agencyos.features.finance.presentation.QuotationsTabContent
+import com.example.agencyos.features.finance.presentation.CatalogTabContent
 
 @Composable
 fun ClientWorkspaceScreen(
     viewModel: ClientWorkspaceViewModel,
     projectViewModel: ProjectViewModel,
+    financeViewModel: FinanceViewModel,
     clientId: Long,
     modifier: Modifier = Modifier
 ) {
@@ -53,7 +58,7 @@ fun ClientWorkspaceScreen(
     val projects by projectViewModel.projectsState.collectAsState()
 
     var selectedTabIndex by remember { mutableStateOf(0) }
-    val tabNames = listOf("Overview", "Contacts", "Timeline", "Projects", "Tasks", "Invoices")
+    val tabNames = listOf("Overview", "Contacts", "Timeline", "Projects", "Tasks", "Invoices", "Quotations", "Catalog")
 
     LaunchedEffect(clientId) {
         viewModel.loadWorkspace(clientId)
@@ -135,7 +140,9 @@ fun ClientWorkspaceScreen(
                                     }
                                 }
                             }
-                            5 -> Text("Invoices Module - Reserve Space (Phase 5 Injection Point)", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.align(Alignment.Center))
+                            5 -> InvoicesTabContent(clientId = clientId, viewModel = financeViewModel)
+                            6 -> QuotationsTabContent(clientId = clientId, viewModel = financeViewModel)
+                            7 -> CatalogTabContent(viewModel = financeViewModel)
                         }
                     }
                 }

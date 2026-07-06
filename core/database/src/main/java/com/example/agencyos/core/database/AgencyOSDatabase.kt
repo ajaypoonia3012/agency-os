@@ -73,7 +73,34 @@ import com.example.agencyos.core.database.entity.CredentialTypeEntity
         ProjectFileEntity::class,
         TaskDependencyEntity::class,
         WorkflowRuleEntity::class,
-        CredentialTypeEntity::class
+        CredentialTypeEntity::class,
+        
+        // Finance Entities
+        com.example.agencyos.core.database.entity.QuotationEntity::class,
+        com.example.agencyos.core.database.entity.QuotationItemEntity::class,
+        com.example.agencyos.core.database.entity.InvoiceEntity::class,
+        com.example.agencyos.core.database.entity.InvoiceItemEntity::class,
+        com.example.agencyos.core.database.entity.PaymentEntity::class,
+        com.example.agencyos.core.database.entity.PaymentAllocationEntity::class,
+        com.example.agencyos.core.database.entity.ReceiptEntity::class,
+        com.example.agencyos.core.database.entity.EstimateEntity::class,
+        com.example.agencyos.core.database.entity.CreditNoteEntity::class,
+        com.example.agencyos.core.database.entity.RecurringInvoiceEntity::class,
+        com.example.agencyos.core.database.entity.ReminderEntity::class,
+        com.example.agencyos.core.database.entity.DocumentSequenceEntity::class,
+        com.example.agencyos.core.database.entity.FinancialTransactionEntity::class,
+        com.example.agencyos.core.database.entity.RefundEntity::class,
+        com.example.agencyos.core.database.entity.CurrencyEntity::class,
+
+        // Catalog Entities
+        com.example.agencyos.core.database.entity.ServiceCategoryEntity::class,
+        com.example.agencyos.core.database.entity.ServiceEntity::class,
+        com.example.agencyos.core.database.entity.PackageEntity::class,
+        com.example.agencyos.core.database.entity.PackageItemEntity::class,
+        com.example.agencyos.core.database.entity.PackagePricingEntity::class,
+        com.example.agencyos.core.database.entity.PackageDiscountEntity::class,
+        com.example.agencyos.core.database.entity.PackageTemplateEntity::class,
+        com.example.agencyos.core.database.entity.PackageVersionEntity::class
     ],
     version = 1,
     exportSchema = false
@@ -85,6 +112,8 @@ abstract class AgencyOSDatabase : RoomDatabase() {
     abstract fun auditLogDao(): AuditLogDao
     abstract fun clientDao(): ClientDao
     abstract fun projectDao(): ProjectDao
+    abstract fun financeDao(): com.example.agencyos.core.database.dao.FinanceDao
+    abstract fun catalogDao(): com.example.agencyos.core.database.dao.CatalogDao
 
     companion object {
         private const val DATABASE_NAME = "agency_os_db"
