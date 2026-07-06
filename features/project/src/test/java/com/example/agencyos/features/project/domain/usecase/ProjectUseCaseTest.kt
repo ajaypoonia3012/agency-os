@@ -23,6 +23,16 @@ class FakeProjectRepository : ProjectRepository {
     private var hostingConfig: HostingConfig? = null
     private val domains = mutableListOf<Domain>()
 
+    // Upgraded Fake Data Stores
+    private val templates = mutableListOf<ProjectTemplate>()
+    private val templateMilestones = mutableListOf<ProjectTemplateMilestone>()
+    private val templateTasks = mutableListOf<ProjectTemplateTask>()
+    private val templateChecklists = mutableListOf<ProjectTemplateChecklist>()
+    private val timeLogs = mutableListOf<TimeLog>()
+    private val projectFiles = mutableListOf<ProjectFile>()
+    private val dependencies = mutableListOf<Pair<Long, Long>>() // Predecessor -> Successor
+    private val credentialTypes = mutableListOf<CredentialType>()
+
     override fun getProjectsForClient(clientId: Long): Flow<List<Project>> = flowOf(projects.filter { it.clientId == clientId })
 
     override suspend fun getProjectById(id: Long): Project? = projects.find { it.id == id }
@@ -89,6 +99,135 @@ class FakeProjectRepository : ProjectRepository {
         deliverables.add(finalDeliv)
         return finalDeliv.id
     }
+
+    // --- Templates Upgrades ---
+    override fun getProjectTemplates(): Flow<List<ProjectTemplate>> = flowOf(templates)
+    override fun getTemplateMilestones(templateId: Long): Flow<List<ProjectTemplateMilestone>> = flowOf(templateMilestones.filter { it.templateId == templateId })
+    override fun getTemplateTasks(milestoneId: Long): Flow<List<ProjectTemplateTask>> = flowOf(templateTasks.filter { it.templateMilestoneId == milestoneId })
+    override fun getTemplateChecklists(taskId: Long): Flow<List<ProjectTemplateChecklist>> = flowOf(templateChecklists.filter { it.templateTaskId == taskId })
+
+    override suspend fun saveProjectTemplate(template: ProjectTemplate): Long {
+        val final = if (template.id == 0L) template.copy(id = (templates.size + 1).toLong()) else template
+        templates.add(final)
+        return final.id
+    }
+
+    override suspend fun saveTemplateMilestone(milestone: ProjectTemplateMilestone): Long {
+        val final = if (milestone.id == 0L) milestone.copy(id = (templateMilestones.size + 1).toLong()) else milestone
+        templateMilestones.add(final)
+        return final.id
+    }
+
+    override suspend fun saveTemplateTask(task: ProjectTemplateTask): Long {
+        val final = if (task.id == 0L) task.copy(id = (templateTasks.size + 1).toLong()) else task
+        templateTasks.add(final)
+        return final.id
+    }
+
+    override suspend fun saveTemplateChecklist(checklist: ProjectTemplateChecklist): Long {
+        val final = if (checklist.id == 0L) checklist.copy(id = (templateChecklists.size + 1).toLong()) else checklist
+        templateChecklists.add(final)
+        return final.id
+    }
+
+    override suspend fun createProjectFromTemplate(
+        clientId: Long,
+        templateId: Long,
+        projectName: String,
+        budget: Double,
+        estimatedCost: Double,
+        estimatedRevenue: Double
+    ): Long {
+        val projId = saveProject(
+            Project(
+                clientId = clientId,
+                name = projectName,
+                description = "Blueprint template project",
+                budget = budget,
+                estimatedCost = estimatedCost,
+                estimatedRevenue = estimatedRevenue
+            )
+        )
+
+        templateMilestones.filter { it.templateId == templateId }.forEach { tMilestone ->
+            val mId = saveMilestone(Milestone(projectId = projId, name = tMilestone.name, description = tMilestone.description, dueDate = null))
+            templateTasks.filter { it.templateMilestoneId == tMilestone.id }.forEach { tTask ->
+                saveTask(Task(projectId = projId, milestoneId = mId, title = tTask.title, description = tTask.description))
+            }
+        }
+        return projId
+    }
+
+    override suspend fun processRecurringProjects() {}
+
+    // --- Time Logs ---
+    override fun getTimeLogsForTask(taskId: Long): Flow<List<TimeLog>> = flowOf(timeLogs.filter { it.taskId == taskId })
+
+    override suspend fun saveTimeLog(log: TimeLog): Long {
+        val final = if (log.id == 0L) log.copy(id = (timeLogs.size + 1).toLong()) else log
+        timeLogs.add(final)
+        return final.id
+    }
+
+    override suspend fun deleteTimeLog(log: TimeLog) {
+        timeLogs.removeIf { it.id == log.id }
+    }
+
+    override suspend fun startTaskTimer(taskId: Long) {
+        val t = tasks.find { it.id == taskId } ?: return
+        saveTask(t.copy(isTimerRunning = true, timerStartedAt = System.currentTimeMillis()))
+        saveTimeLog(TimeLog(taskId = taskId, description = "Timer started", startedAt = System.currentTimeMillis(), stoppedAt = null))
+    }
+
+    override suspend fun stopTaskTimer(taskId: Long, logDescription: String?) {
+        val t = tasks.find { it.id == taskId } ?: return
+        val start = t.timerStartedAt ?: return
+        val duration = System.currentTimeMillis() - start
+        saveTask(t.copy(isTimerRunning = false, timerStartedAt = null, actualHours = t.actualHours + (duration.toDouble() / 3600000.0)))
+        
+        val activeLog = timeLogs.find { it.taskId == taskId && it.stoppedAt == null }
+        if (activeLog != null) {
+            timeLogs.remove(activeLog)
+            timeLogs.add(activeLog.copy(stoppedAt = System.currentTimeMillis(), durationMs = duration, description = logDescription))
+        }
+    }
+
+    // --- Files ---
+    override fun getProjectFiles(projectId: Long): Flow<List<ProjectFile>> = flowOf(projectFiles.filter { it.projectId == projectId })
+    override fun getProjectFilesByCategory(projectId: Long, category: FileCategory): Flow<List<ProjectFile>> = flowOf(projectFiles.filter { it.projectId == projectId && it.category == category })
+    override suspend fun saveProjectFile(file: ProjectFile): Long {
+        val final = if (file.id == 0L) file.copy(id = (projectFiles.size + 1).toLong()) else file
+        projectFiles.add(final)
+        return final.id
+    }
+    override suspend fun deleteProjectFile(file: ProjectFile) {
+        projectFiles.removeIf { it.id == file.id }
+    }
+
+    // --- Predecessor ---
+    override fun getPredecessorTasks(taskId: Long): Flow<List<Task>> {
+        val predIds = dependencies.filter { it.second == taskId }.map { it.first }
+        return flowOf(tasks.filter { it.id in predIds })
+    }
+
+    override suspend fun addTaskDependency(predecessorTaskId: Long, successorTaskId: Long) {
+        dependencies.add(Pair(predecessorTaskId, successorTaskId))
+    }
+
+    override suspend fun removeTaskDependency(predecessorTaskId: Long, successorTaskId: Long) {
+        dependencies.remove(Pair(predecessorTaskId, successorTaskId))
+    }
+
+    override fun getCredentialTypes(): Flow<List<CredentialType>> = flowOf(credentialTypes)
+    override suspend fun saveCredentialType(type: CredentialType): Long {
+        val final = if (type.id == 0L) type.copy(id = (credentialTypes.size + 1).toLong()) else type
+        credentialTypes.add(final)
+        return final.id
+    }
+
+    override fun searchTasks(projectId: Long, query: String): Flow<List<Task>> = flowOf(tasks.filter { it.projectId == projectId && it.title.contains(query, ignoreCase = true) })
+    override fun searchFiles(projectId: Long, query: String): Flow<List<ProjectFile>> = flowOf(projectFiles.filter { it.projectId == projectId && it.name.contains(query, ignoreCase = true) })
+    override fun searchCredentials(projectId: Long, query: String): Flow<List<Credential>> = flowOf(credentials.filter { it.projectId == projectId && it.label.contains(query, ignoreCase = true) })
 }
 
 class TestDispatcherProvider : DispatcherProvider {
@@ -160,5 +299,57 @@ class ProjectUseCaseTest {
         val updatedList = mutableListOf<Task>()
         projectRepository.getTasks(1L).collect { updatedList.addAll(it) }
         assertEquals(TaskStatus.IN_PROGRESS, updatedList.first().status)
+    }
+
+    @Test
+    fun testProjectTemplateInstantiation() = runTest {
+        // Create blueprint template
+        val templateId = projectRepository.saveProjectTemplate(ProjectTemplate(name = "Website Template", category = "WEBSITE_DEV"))
+        val milestoneId = projectRepository.saveTemplateMilestone(ProjectTemplateMilestone(templateId = templateId, name = "UX Design Phase", description = "Mockups & Wireframes"))
+        projectRepository.saveTemplateTask(ProjectTemplateTask(templateMilestoneId = milestoneId, title = "Create Figma Wireframes", description = "Draft core pages layouts"))
+
+        // Create project from template
+        val newProjId = projectRepository.createProjectFromTemplate(
+            clientId = 1L,
+            templateId = templateId,
+            projectName = "Client Corporate Site Build",
+            budget = 80000.0,
+            estimatedCost = 30000.0,
+            estimatedRevenue = 80000.0
+        )
+
+        // Verify project and milestones replicated
+        val project = projectRepository.getProjectById(newProjId)
+        assertEquals("Client Corporate Site Build", project?.name)
+        assertEquals(80000.0, project?.budget)
+
+        val milestones = mutableListOf<Milestone>()
+        projectRepository.getMilestones(newProjId).collect { milestones.addAll(it) }
+        assertEquals(1, milestones.size)
+        assertEquals("UX Design Phase", milestones.first().name)
+
+        val tasks = mutableListOf<Task>()
+        projectRepository.getTasks(newProjId).collect { tasks.addAll(it) }
+        assertEquals(1, tasks.size)
+        assertEquals("Create Figma Wireframes", tasks.first().title)
+    }
+
+    @Test
+    fun testTaskTimerTracking() = runTest {
+        val taskId = projectRepository.saveTask(
+            Task(projectId = 1L, title = "Develop REST API endpoints", status = TaskStatus.IN_PROGRESS)
+        )
+        
+        projectRepository.startTaskTimer(taskId)
+        var logs = mutableListOf<TimeLog>()
+        projectRepository.getTimeLogsForTask(taskId).collect { logs.addAll(it) }
+        assertEquals(1, logs.size)
+        assertEquals("Timer started", logs.first().description)
+
+        projectRepository.stopTaskTimer(taskId, "API endpoints written and tested")
+        val finalLogs = mutableListOf<TimeLog>()
+        projectRepository.getTimeLogsForTask(taskId).collect { finalLogs.addAll(it) }
+        assertEquals(1, finalLogs.size)
+        assertEquals("API endpoints written and tested", finalLogs.first().description)
     }
 }

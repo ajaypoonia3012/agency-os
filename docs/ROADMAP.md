@@ -25,12 +25,15 @@ AgencyOS will be built incrementally through 7 structured phases. Each phase rep
 - [ ] Notes and follow-ups scheduler.
 - [ ] Combined client timeline activities feed.
 
-## Phase 4: Project Management & Workspace
-*Target: Operations, Tasks, and Deliverables*
-- [ ] Project dashboard & milestones progress.
-- [ ] Task boards (Kanban / Lists).
-- [ ] Design assets tracker.
-- [ ] Contract attachment files tracker.
+## Phase 4: Advanced Project Workspace Architecture
+*Target: Templating, Time Tracking, Financials, and File Managers*
+- [x] Reusable project template blueprints and instantiation.
+- [x] Task timer controls and timesheet logging.
+- [x] Financial tracking (profit, margins, tax, discounts, budget remaining).
+- [x] Task predecessor dependency linkages.
+- [x] Extensible workflow rules engine.
+- [x] Master and custom credential types.
+- [x] Strongly typed EventBus and Notification listeners.
 
 ## Phase 5: Invoice Engine & Transactions
 *Target: Quotations, Bills, Tax, and PDF Generation*

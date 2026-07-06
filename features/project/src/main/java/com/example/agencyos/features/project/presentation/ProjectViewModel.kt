@@ -7,11 +7,7 @@ import com.example.agencyos.features.project.domain.model.*
 import com.example.agencyos.features.project.domain.usecase.*
 import com.example.agencyos.features.project.domain.repository.ProjectRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -45,7 +41,58 @@ class ProjectViewModel @Inject constructor(
     private val _deliverablesState = MutableStateFlow<List<Deliverable>>(emptyList())
     val deliverablesState: StateFlow<List<Deliverable>> = _deliverablesState.asStateFlow()
 
+    // Upgraded Workspace States
+    private val _templatesState = MutableStateFlow<List<ProjectTemplate>>(emptyList())
+    val templatesState: StateFlow<List<ProjectTemplate>> = _templatesState.asStateFlow()
+
+    private val _filesState = MutableStateFlow<List<ProjectFile>>(emptyList())
+    val filesState: StateFlow<List<ProjectFile>> = _filesState.asStateFlow()
+
+    private val _credentialTypesState = MutableStateFlow<List<CredentialType>>(emptyList())
+    val credentialTypesState: StateFlow<List<CredentialType>> = _credentialTypesState.asStateFlow()
+
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
+    // Global Search results
+    val searchResults = combine(
+        _searchQuery,
+        _tasksState,
+        _filesState,
+        _vaultState
+    ) { query, tasks, files, credentials ->
+        if (query.isBlank()) {
+            emptyList<Any>()
+        } else {
+            val matchingTasks = tasks.filter { it.title.contains(query, ignoreCase = true) || it.description?.contains(query, ignoreCase = true) == true }
+            val matchingFiles = files.filter { it.name.contains(query, ignoreCase = true) }
+            val matchingCreds = credentials.filter { it.label.contains(query, ignoreCase = true) }
+            matchingTasks + matchingFiles + matchingCreds
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
     private var currentProjectId: Long = 0L
+
+    init {
+        loadTemplates()
+        loadCredentialTypes()
+    }
+
+    private fun loadTemplates() {
+        projectRepository.getProjectTemplates().onEach {
+            _templatesState.value = it
+        }.launchIn(viewModelScope)
+    }
+
+    private fun loadCredentialTypes() {
+        projectRepository.getCredentialTypes().onEach {
+            _credentialTypesState.value = it
+        }.launchIn(viewModelScope)
+    }
+
+    fun updateSearchQuery(query: String) {
+        _searchQuery.value = query
+    }
 
     fun loadProjectsForClient(clientId: Long) {
         projectRepository.getProjectsForClient(clientId).onEach { list ->
@@ -87,6 +134,10 @@ class ProjectViewModel @Inject constructor(
         projectRepository.getDeliverables(projectId).onEach {
             _deliverablesState.value = it
         }.launchIn(viewModelScope)
+
+        projectRepository.getProjectFiles(projectId).onEach {
+            _filesState.value = it
+        }.launchIn(viewModelScope)
     }
 
     fun addProject(clientId: Long, name: String, description: String?, budget: Double) {
@@ -96,9 +147,30 @@ class ProjectViewModel @Inject constructor(
                 name = name,
                 description = description,
                 status = ProjectStatus.PLANNING,
-                budget = budget
+                budget = budget,
+                budgetRemaining = budget
             )
             saveProjectUseCase(project)
+        }
+    }
+
+    fun createProjectFromTemplate(
+        clientId: Long,
+        templateId: Long,
+        name: String,
+        budget: Double,
+        estimatedCost: Double,
+        estimatedRevenue: Double
+    ) {
+        viewModelScope.launch {
+            projectRepository.createProjectFromTemplate(
+                clientId = clientId,
+                templateId = templateId,
+                projectName = name,
+                budget = budget,
+                estimatedCost = estimatedCost,
+                estimatedRevenue = estimatedRevenue
+            )
         }
     }
 
@@ -110,14 +182,16 @@ class ProjectViewModel @Inject constructor(
         }
     }
 
-    fun addTask(title: String, description: String?, priority: TaskPriority) {
+    // Task Operations
+    fun addTask(title: String, description: String?, priority: TaskPriority, estimatedHours: Double = 0.0) {
         viewModelScope.launch {
             val task = Task(
                 projectId = currentProjectId,
                 title = title,
                 description = description,
                 status = TaskStatus.TODO,
-                priority = priority
+                priority = priority,
+                estimatedHours = estimatedHours
             )
             saveTaskUseCase(task)
         }
@@ -129,6 +203,20 @@ class ProjectViewModel @Inject constructor(
         }
     }
 
+    // Time Tracking
+    fun startTimer(taskId: Long) {
+        viewModelScope.launch {
+            projectRepository.startTaskTimer(taskId)
+        }
+    }
+
+    fun stopTimer(taskId: Long, description: String?) {
+        viewModelScope.launch {
+            projectRepository.stopTaskTimer(taskId, description)
+        }
+    }
+
+    // Milestones
     fun addMilestone(name: String, description: String?, dueDate: Long?) {
         viewModelScope.launch {
             val milestone = Milestone(
@@ -147,6 +235,50 @@ class ProjectViewModel @Inject constructor(
         }
     }
 
+    // Files
+    fun addProjectFile(name: String, uri: String, category: FileCategory, size: Long, isClientVisible: Boolean) {
+        viewModelScope.launch {
+            val file = ProjectFile(
+                projectId = currentProjectId,
+                taskId = null,
+                name = name,
+                fileUri = uri,
+                category = category,
+                fileSize = size,
+                isClientVisible = isClientVisible
+            )
+            projectRepository.saveProjectFile(file)
+        }
+    }
+
+    fun deleteProjectFile(file: ProjectFile) {
+        viewModelScope.launch {
+            projectRepository.deleteProjectFile(file)
+        }
+    }
+
+    // Credentials
+    fun addCredential(label: String, user: String, pass: String, notes: String?, credentialTypeId: Long) {
+        viewModelScope.launch {
+            val cred = Credential(
+                projectId = currentProjectId,
+                credentialTypeId = credentialTypeId,
+                label = label,
+                username = user,
+                password = pass,
+                notes = notes
+            )
+            projectRepository.saveCredential(cred)
+        }
+    }
+
+    fun addCustomCredentialType(name: String) {
+        viewModelScope.launch {
+            projectRepository.saveCredentialType(CredentialType(name = name, isCustom = true))
+        }
+    }
+
+    // Environments & Hosting
     fun saveHostingConfig(provider: String, ip: String?, renewal: Long?, cost: Double) {
         viewModelScope.launch {
             val config = HostingConfig(
@@ -158,34 +290,6 @@ class ProjectViewModel @Inject constructor(
                 monthlyCost = cost
             )
             projectRepository.saveHostingConfig(config)
-        }
-    }
-
-    fun addCredential(label: String, user: String, pass: String, notes: String?, category: CredentialCategory) {
-        viewModelScope.launch {
-            val cred = Credential(
-                projectId = currentProjectId,
-                label = label,
-                username = user,
-                password = pass,
-                notes = notes,
-                category = category
-            )
-            projectRepository.saveCredential(cred)
-        }
-    }
-
-    fun addDeliverable(title: String, url: String?, fileUri: String?, type: DeliverableType) {
-        viewModelScope.launch {
-            val deliv = Deliverable(
-                projectId = currentProjectId,
-                title = title,
-                url = url,
-                fileUri = fileUri,
-                type = type,
-                notes = null
-            )
-            projectRepository.saveDeliverable(deliv)
         }
     }
 }

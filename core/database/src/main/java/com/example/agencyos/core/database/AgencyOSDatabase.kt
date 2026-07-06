@@ -31,6 +31,15 @@ import com.example.agencyos.core.database.entity.DomainEntity
 import com.example.agencyos.core.database.entity.DeliverableEntity
 import com.example.agencyos.core.database.entity.AutomationEntity
 import com.example.agencyos.core.database.entity.EventLogEntity
+import com.example.agencyos.core.database.entity.ProjectTemplateEntity
+import com.example.agencyos.core.database.entity.ProjectTemplateMilestoneEntity
+import com.example.agencyos.core.database.entity.ProjectTemplateTaskEntity
+import com.example.agencyos.core.database.entity.ProjectTemplateChecklistEntity
+import com.example.agencyos.core.database.entity.TimeLogEntity
+import com.example.agencyos.core.database.entity.ProjectFileEntity
+import com.example.agencyos.core.database.entity.TaskDependencyEntity
+import com.example.agencyos.core.database.entity.WorkflowRuleEntity
+import com.example.agencyos.core.database.entity.CredentialTypeEntity
 
 @Database(
     entities = [
@@ -55,7 +64,16 @@ import com.example.agencyos.core.database.entity.EventLogEntity
         DomainEntity::class,
         DeliverableEntity::class,
         AutomationEntity::class,
-        EventLogEntity::class
+        EventLogEntity::class,
+        ProjectTemplateEntity::class,
+        ProjectTemplateMilestoneEntity::class,
+        ProjectTemplateTaskEntity::class,
+        ProjectTemplateChecklistEntity::class,
+        TimeLogEntity::class,
+        ProjectFileEntity::class,
+        TaskDependencyEntity::class,
+        WorkflowRuleEntity::class,
+        CredentialTypeEntity::class
     ],
     version = 1,
     exportSchema = false

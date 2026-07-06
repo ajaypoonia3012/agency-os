@@ -57,39 +57,41 @@ CRM details.
 - `address` (String)
 - `status` (String: LEAD, ACTIVE, INACTIVE)
 
-### 4. `projects` & `tasks`
-Delivery tracking.
-- `id` (Long, PK)
-- `client_id` (Long, FK)
-- `title` (String)
-- `description` (String)
-- `status` (String)
-- `start_date` (Long)
-- `end_date` (Long)
+### 4. `projects` & `tasks` (Upgraded)
+- **`projects`**:
+  - Adds financial tracking: `estimated_cost`, `actual_cost`, `estimated_revenue`, `actual_revenue`, `profit`, `margin`, `currency`, `tax_rate`, `discount`, `budget_remaining`.
+  - Adds recurrence support: `is_recurring`, `recurrence_interval`, `recurrence_end_date`, `last_recurred_at`.
+- **`tasks`**:
+  - Adds time tracking fields: `estimated_hours`, `actual_hours`, `is_timer_running`, `timer_started_at`, `billable_hours`, `non_billable_hours`, `started_at`, `stopped_at`, `completed_at`.
 
-### 5. `invoices`, `invoice_items` & `payments`
-Billing engine.
+### 5. `project_files`
+Replaces generic deliverables. Stores categorized file attachments.
 - `id` (Long, PK)
-- `company_id` (Long, FK)
-- `client_id` (Long, FK)
-- `invoice_number` (String, Unique)
-- `date` (Long)
-- `due_date` (Long)
-- `discount_amount` (Double)
-- `tax_rate` (Double)
-- `grand_total` (Double)
-- `balance_due` (Double)
-- `status` (String: DRAFT, SENT, PAID, PARTIALLY_PAID, OVERDUE)
+- `project_id` (Long, FK)
+- `task_id` (Long, FK, Nullable)
+- `name` (String)
+- `file_uri` (String)
+- `category` (String: LOGO, DESIGN, SOURCE_CODE, APK, AAB, INVOICE, CONTRACT, etc.)
+- `file_size` (Long)
+- `uploaded_at` (Long)
+- `is_client_visible` (Boolean)
 
-### 6. `credentials`
-Encrypted credentials vault.
+### 6. `credentials` (Upgraded)
+Linked to `credential_types` instead of raw strings.
 - `id` (Long, PK)
-- `client_id` (Long, FK)
-- `service_name` (String)
-- `username` (String)
-- `encrypted_password` (String) - *AES Encrypted*
-- `encrypted_api_key` (String) - *AES Encrypted*
-- `notes` (String)
+- `project_id` (Long, FK)
+- `credential_type_id` (Long, FK)
+- `label` (String)
+- `encrypted_username` (String)
+- `encrypted_password` (String)
+- `encrypted_notes` (String, Nullable)
+
+### 7. New Workspace Tables
+- **`project_templates`**, **`project_template_milestones`**, **`project_template_tasks`**, & **`project_template_checklists`**: Holds reusable project template blueprints.
+- **`time_logs`**: Tracks timers and hours against tasks.
+- **`task_dependencies`**: Maps predecessor-successor task IDs.
+- **`workflow_rules`**: Extensible trigger-condition-action workflow rules.
+- **`credential_types`**: Stores standard and custom master credential types (e.g. FTP, SSH, Shopify).
 
 ## Security & Encryption
-For tables containing sensitive details (such as the `credentials` table), we will use an encryption wrapper built on the Android Keystore. Standard database queries will remain fast as only sensitive columns are encrypted using Room `@TypeConverter` mappings.
+For tables containing sensitive details (such as the `credentials` table), we will use an encryption wrapper built on the Android Keystore. Standard database queries will remain fast as only sensitive columns are encrypted in the repository using the `:core:security` package before insertion.

@@ -46,4 +46,21 @@ AgencyOS is built using **Clean Architecture** combined with **MVVM (Model-View-
    - `:core:database` - Persists relational data.
    - `:core:security` - Standard cryptographic operations.
    - `:core:ui` - Standard styling parameters and Branding Engine settings.
-   - `:core:common` - Common utilities, flows, and use-case patterns.
+   - `:core:common` - Common utilities, flows, notification frameworks, and use-case patterns.
+
+---
+
+## 4. Upgraded Workspace Architectures (Phase 4 Upgrades)
+
+### A. Project Template & Recurrence Engine
+- Reusable blueprints (`ProjectTemplateEntity`, etc.) are mapped to instantiate project milestones and tasks automatically.
+- Recurring projects (SEO, AMC) duplicate deliverables and reset timeline dates automatically based on interval calculations.
+
+### B. Extensible Automation Rules
+- The workflow rules engine maps trigger types (e.g., INVOICE_PAID) to evaluated conditions and subsequent system actions.
+
+### C. Strongly Typed Event Bus
+- Communication across layers uses concrete Kotlin `SystemEvent` subclasses instead of string literals.
+
+### D. Time Logs & Predecessor Dependencies
+- Tasks maintain estimate ranges, running timers, and predecessor-successor dependency blocks to flag blocks in operations.

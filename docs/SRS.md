@@ -40,8 +40,12 @@ The application supports five default roles:
 - Signature capture for digital receipts.
 - Direct export of standard invoices to PDF and thermal receipts (ESC/POS).
 
-### 3.5 Credentials Vault
-- Encrypted table storing client passwords, tokens, FTP links, and SSH keys.
+### 3.5 Project Workspaces
+- **Project Blueprints & Templates**: Reusable templates for Website Development, SEO, Google/Meta Ads, Branding, and custom packages to automate task generation.
+- **Time Sheet & Timer Trackers**: Tracks estimated vs. actual task hours with running timers and timesheet logging.
+- **Task Predecessors**: Supports predecessor-successor relationships to block dependencies.
+- **Workflow Automations**: Multi-step Trigger -> Condition -> Action flows (e.g. Activate project on Invoice Paid).
+- **Master Credentials**: Linking to standard and custom credential types (WordPress, database, registrar logins).
 
 ## 4. Technical Constraints
 - Minimum Android SDK: 26 (Android 8.0)

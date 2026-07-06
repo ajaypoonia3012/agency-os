@@ -67,11 +67,21 @@ fun ProjectsTabContent(
                                 modifier = Modifier.padding(top = 4.dp)
                             )
                         }
-                        Text(
-                            "Budget: INR ${project.budget}",
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                "Budget: ${project.currency} ${project.budget}",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            Text(
+                                "Revenue: ${project.currency} ${project.estimatedRevenue}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                        }
                     }
                 }
             }
@@ -80,8 +90,19 @@ fun ProjectsTabContent(
         if (showDialog) {
             AddProjectDialog(
                 onDismiss = { showDialog = false },
-                onSave = { name, desc, budget ->
-                    viewModel.addProject(clientId, name, desc, budget)
+                onSave = { name, desc, budget, templateId ->
+                    if (templateId != null) {
+                        viewModel.createProjectFromTemplate(
+                            clientId = clientId,
+                            templateId = templateId,
+                            name = name,
+                            budget = budget,
+                            estimatedCost = budget * 0.4,
+                            estimatedRevenue = budget
+                        )
+                    } else {
+                        viewModel.addProject(clientId, name, desc, budget)
+                    }
                     showDialog = false
                 }
             )
@@ -92,11 +113,21 @@ fun ProjectsTabContent(
 @Composable
 fun AddProjectDialog(
     onDismiss: () -> Unit,
-    onSave: (String, String?, Double) -> Unit
+    onSave: (String, String?, Double, Long?) -> Unit
 ) {
     var name by remember { mutableStateOf("") }
     var desc by remember { mutableStateOf("") }
     var budget by remember { mutableStateOf("") }
+    var useTemplate by remember { mutableStateOf(false) }
+    var selectedTemplateId by remember { mutableStateOf<Long?>(null) }
+
+    val templates = listOf(
+        Pair(1L, "Website Development Blueprint"),
+        Pair(2L, "Standard SEO Strategy"),
+        Pair(3L, "Google Ads PPC Blueprint"),
+        Pair(4L, "Meta Ads Blueprint"),
+        Pair(5L, "Branding & Logo Package")
+    )
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -106,13 +137,34 @@ fun AddProjectDialog(
                 OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Project Name") })
                 OutlinedTextField(value = desc, onValueChange = { desc = it }, label = { Text("Description") })
                 OutlinedTextField(value = budget, onValueChange = { budget = it }, label = { Text("Budget") })
+
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                    Checkbox(checked = useTemplate, onCheckedChange = { useTemplate = it })
+                    Text("Initialize from Template blueprint", style = MaterialTheme.typography.bodyMedium)
+                }
+
+                if (useTemplate) {
+                    Text("Select Template Blueprint:", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    templates.forEach { (id, label) ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { selectedTemplateId = id }
+                                .padding(vertical = 4.dp)
+                        ) {
+                            RadioButton(selected = selectedTemplateId == id, onClick = { selectedTemplateId = id })
+                            Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 8.dp))
+                        }
+                    }
+                }
             }
         },
         confirmButton = {
             Button(
                 onClick = {
                     val bVal = budget.toDoubleOrNull() ?: 0.0
-                    onSave(name, desc.takeIf { it.isNotEmpty() }, bVal)
+                    onSave(name, desc.takeIf { it.isNotEmpty() }, bVal, selectedTemplateId.takeIf { useTemplate })
                 },
                 enabled = name.isNotEmpty()
             ) {

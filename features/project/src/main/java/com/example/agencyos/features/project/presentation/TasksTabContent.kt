@@ -50,6 +50,8 @@ fun TasksTabContent(
                     onMoveTask = { task, nextStatus ->
                         viewModel.updateTaskStatus(task, nextStatus)
                     },
+                    onStartTimer = { viewModel.startTimer(it) },
+                    onStopTimer = { id, desc -> viewModel.stopTimer(id, desc) },
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -58,8 +60,8 @@ fun TasksTabContent(
         if (showDialog) {
             AddTaskDialog(
                 onDismiss = { showDialog = false },
-                onSave = { title, desc, priority ->
-                    viewModel.addTask(title, desc, priority)
+                onSave = { title, desc, priority, est ->
+                    viewModel.addTask(title, desc, priority, est)
                     showDialog = false
                 }
             )
@@ -72,6 +74,8 @@ fun KanbanColumn(
     status: TaskStatus,
     tasks: List<Task>,
     onMoveTask: (Task, TaskStatus) -> Unit,
+    onStartTimer: (Long) -> Unit,
+    onStopTimer: (Long, String?) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(modifier = modifier.fillMaxHeight()) {
@@ -86,7 +90,33 @@ fun KanbanColumn(
                             if (task.description != null) {
                                 Text(task.description, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
                             }
-                            Text("Priority: ${task.priority.name}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
+                            
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                "Hours: ${String.format("%.1f", task.actualHours)} / ${task.estimatedHours} hrs",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.outline
+                            )
+                            
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                if (task.isTimerRunning) {
+                                    Button(
+                                        onClick = { onStopTimer(task.id, "Session complete") },
+                                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                                    ) {
+                                        Text("Stop Timer", style = MaterialTheme.typography.labelSmall)
+                                    }
+                                } else {
+                                    OutlinedButton(onClick = { onStartTimer(task.id) }) {
+                                        Text("Start Timer", style = MaterialTheme.typography.labelSmall)
+                                    }
+                                }
+                            }
 
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -119,6 +149,55 @@ fun KanbanColumn(
     }
 }
 
+@Composable
+fun AddTaskDialog(
+    onDismiss: () -> Unit,
+    onSave: (String, String?, TaskPriority, Double) -> Unit
+) {
+    var title by remember { mutableStateOf("") }
+    var desc by remember { mutableStateOf("") }
+    var priority by remember { mutableStateOf(TaskPriority.MEDIUM) }
+    var estHours by remember { mutableStateOf("") }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Add Kanban Task") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Task Title") })
+                OutlinedTextField(value = desc, onValueChange = { desc = it }, label = { Text("Description") })
+                OutlinedTextField(value = estHours, onValueChange = { estHours = it }, label = { Text("Estimated Hours") })
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Priority: ")
+                    TaskPriority.entries.forEach { p ->
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { priority = p }.padding(end = 8.dp)) {
+                            RadioButton(selected = priority == p, onClick = { priority = p })
+                            Text(p.name, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    val estVal = estHours.toDoubleOrNull() ?: 0.0
+                    onSave(title, desc.takeIf { it.isNotEmpty() }, priority, estVal)
+                },
+                enabled = title.isNotEmpty()
+            ) {
+                Text("Save")
+            }
+        },
+        dismissButton = {
+            Button(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
+}
+
 fun getPreviousStatus(status: TaskStatus): TaskStatus? {
     return when (status) {
         TaskStatus.TODO -> null
@@ -135,45 +214,4 @@ fun getNextStatus(status: TaskStatus): TaskStatus? {
         TaskStatus.REVIEW -> TaskStatus.DONE
         TaskStatus.DONE -> null
     }
-}
-
-@Composable
-fun AddTaskDialog(
-    onDismiss: () -> Unit,
-    onSave: (String, String?, TaskPriority) -> Unit
-) {
-    var title by remember { mutableStateOf("") }
-    var desc by remember { mutableStateOf("") }
-    var priority by remember { mutableStateOf(TaskPriority.MEDIUM) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Add Kanban Task") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Task Title") })
-                OutlinedTextField(value = desc, onValueChange = { desc = it }, label = { Text("Description") })
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Priority: ")
-                    TaskPriority.entries.forEach { p ->
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { priority = p }.padding(end = 8.dp)) {
-                            RadioButton(selected = priority == p, onClick = { priority = p })
-                            Text(p.name, style = MaterialTheme.typography.bodyMedium)
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            Button(onClick = { onSave(title, desc.takeIf { it.isNotEmpty() }, priority) }, enabled = title.isNotEmpty()) {
-                Text("Save")
-            }
-        },
-        dismissButton = {
-            Button(onClick = onDismiss) {
-                Text("Cancel")
-            }
-        }
-    )
 }
