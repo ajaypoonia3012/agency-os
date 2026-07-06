@@ -55,6 +55,7 @@ dependencies {
     // Feature modules
     implementation(project(":features:auth"))
     implementation(project(":features:company"))
+    implementation(project(":features:crm"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))

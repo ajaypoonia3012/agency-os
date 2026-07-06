@@ -46,3 +46,4 @@ include(":core:files")
 // Feature modules
 include(":features:auth")
 include(":features:company")
+include(":features:crm")
