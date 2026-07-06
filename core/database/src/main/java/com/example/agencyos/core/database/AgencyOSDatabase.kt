@@ -8,6 +8,9 @@ import com.example.agencyos.core.database.dao.AuditLogDao
 import com.example.agencyos.core.database.dao.CompanyDao
 import com.example.agencyos.core.database.dao.UserDao
 import com.example.agencyos.core.database.dao.ClientDao
+import com.example.agencyos.core.database.entity.AuditLogEntity
+import com.example.agencyos.core.database.entity.CompanyEntity
+import com.example.agencyos.core.database.entity.UserEntity
 import com.example.agencyos.core.database.entity.ClientEntity
 import com.example.agencyos.core.database.entity.LeadEntity
 import com.example.agencyos.core.database.entity.ClientContactEntity
