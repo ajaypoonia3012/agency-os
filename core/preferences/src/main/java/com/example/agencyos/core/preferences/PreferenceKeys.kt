@@ -13,4 +13,12 @@ object PreferenceKeys {
     val PIN_HASH = stringPreferencesKey("pin_hash")
     val PASSCODE_ENABLED = booleanPreferencesKey("passcode_enabled")
     val MOCK_PRINTER_ENABLED = booleanPreferencesKey("mock_printer_enabled")
+    val CURRENCY = stringPreferencesKey("currency")
+    val DATE_FORMAT = stringPreferencesKey("date_format")
+    val INVOICE_PREFIX = stringPreferencesKey("invoice_prefix")
+    val INVOICE_TAX_RATE = stringPreferencesKey("invoice_tax_rate")
+    val NOTIFY_TASKS = booleanPreferencesKey("notify_tasks")
+    val NOTIFY_PAYMENTS = booleanPreferencesKey("notify_payments")
+    val NOTIFY_FOLLOWUPS = booleanPreferencesKey("notify_followups")
+    val NOTIFY_RENEWALS = booleanPreferencesKey("notify_renewals")
 }

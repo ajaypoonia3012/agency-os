@@ -165,6 +165,142 @@ class PreferenceManager @Inject constructor(
         }
     }
 
+    override val currency: Flow<String> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.CURRENCY] ?: "INR"
+        }
+
+    override suspend fun setCurrency(value: String) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.CURRENCY] = value
+        }
+    }
+
+    override val dateFormat: Flow<String> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.DATE_FORMAT] ?: "dd/MM/yyyy"
+        }
+
+    override suspend fun setDateFormat(value: String) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.DATE_FORMAT] = value
+        }
+    }
+
+    override val invoicePrefix: Flow<String> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.INVOICE_PREFIX] ?: "INV-"
+        }
+
+    override suspend fun setInvoicePrefix(value: String) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.INVOICE_PREFIX] = value
+        }
+    }
+
+    override val invoiceTaxRate: Flow<String> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.INVOICE_TAX_RATE] ?: "18.0"
+        }
+
+    override suspend fun setInvoiceTaxRate(value: String) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.INVOICE_TAX_RATE] = value
+        }
+    }
+
+    override val notifyTasks: Flow<Boolean> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.NOTIFY_TASKS] ?: true
+        }
+
+    override suspend fun setNotifyTasks(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.NOTIFY_TASKS] = enabled
+        }
+    }
+
+    override val notifyPayments: Flow<Boolean> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.NOTIFY_PAYMENTS] ?: true
+        }
+
+    override suspend fun setNotifyPayments(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.NOTIFY_PAYMENTS] = enabled
+        }
+    }
+
+    override val notifyFollowups: Flow<Boolean> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.NOTIFY_FOLLOWUPS] ?: true
+        }
+
+    override suspend fun setNotifyFollowups(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.NOTIFY_FOLLOWUPS] = enabled
+        }
+    }
+
+    override val notifyRenewals: Flow<Boolean> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.NOTIFY_RENEWALS] ?: true
+        }
+
+    override suspend fun setNotifyRenewals(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.NOTIFY_RENEWALS] = enabled
+        }
+    }
+
     override suspend fun clearSession() {
         dataStore.edit { preferences ->
             preferences.remove(PreferenceKeys.SESSION_USER_ID)

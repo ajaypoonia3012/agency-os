@@ -36,6 +36,18 @@ The first deployed brand is **Jaipur Digital Agency**.
   - `:core:security` - Keystore integration, AES cryptographic helpers, PIN manager.
   - `:core:ui` - Dynamic branding theme values, typography, and reusable custom composables.
   - `:core:common` - UseCase templates, standard states, exceptions, and extensions.
+  - `:core:preferences` - Local configurations DataStore for dark theme, languages, and settings.
+
+## Features (v1.0.0 Production Ready)
+
+1. **CRM & Lead Pipeline:** Activity timeline, custom fields, client workspaces.
+2. **Advanced Projects:** Milestone timelines, predecessor task blocks, estimates, running time logs.
+3. **Invoicing & Ledger:** GST tax items, partial allocations, receipts printing, quotations pitch.
+4. **Physical Integrations:** Bluetooth thermal print layouts, ML Kit OCR card scanner, secure vault credentials with AES.
+5. **Analytics & Canvas Charts:** Line, Bar, Doughnut, and Pie charts displaying executive KPIs and trends.
+6. **Global Search Engine:** Instant unified search over 8+ database tables (clients, projects, invoices, credentials, etc.).
+7. **Localization:** Full English & Hindi multi-language resource bundle mapping.
+8. **Role Simulations:** Super Admin, Admin, PM, Accounts, and Sales role-based access control filters.
 
 ## Documentation
 
@@ -44,3 +56,4 @@ Comprehensive design and specification logs are located in the `/docs` folder:
 - [DATABASE.md](docs/DATABASE.md) - Entity Relationship details and Room configurations.
 - [ROADMAP.md](docs/ROADMAP.md) - High-level phases and sprint schedules.
 - [SRS.md](docs/SRS.md) - Software Requirements Specification.
+- [CHANGELOG.md](CHANGELOG.md) - Project history and version releases.

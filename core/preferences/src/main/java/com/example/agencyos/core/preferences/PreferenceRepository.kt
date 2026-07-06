@@ -27,5 +27,29 @@ interface PreferenceRepository {
     val mockPrinterEnabled: Flow<Boolean>
     suspend fun setMockPrinterEnabled(enabled: Boolean)
 
+    val currency: Flow<String>
+    suspend fun setCurrency(value: String)
+
+    val dateFormat: Flow<String>
+    suspend fun setDateFormat(value: String)
+
+    val invoicePrefix: Flow<String>
+    suspend fun setInvoicePrefix(value: String)
+
+    val invoiceTaxRate: Flow<String>
+    suspend fun setInvoiceTaxRate(value: String)
+
+    val notifyTasks: Flow<Boolean>
+    suspend fun setNotifyTasks(enabled: Boolean)
+
+    val notifyPayments: Flow<Boolean>
+    suspend fun setNotifyPayments(enabled: Boolean)
+
+    val notifyFollowups: Flow<Boolean>
+    suspend fun setNotifyFollowups(enabled: Boolean)
+
+    val notifyRenewals: Flow<Boolean>
+    suspend fun setNotifyRenewals(enabled: Boolean)
+
     suspend fun clearSession()
 }

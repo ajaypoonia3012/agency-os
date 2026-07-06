@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">एजेंसीओएस</string>
+    
+    <!-- Navigation -->
+    <string name="nav_dashboard">डैशबोर्ड</string>
+    <string name="nav_workspaces">कार्यक्षेत्र</string>
+    <string name="nav_financials">वित्तीय</string>
+    <string name="nav_search">वैश्विक खोज</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Settings -->
+    <string name="settings_title">अनुप्रयोग सेटिंग्स</string>
+    <string name="settings_appearance">दिखावट</string>
+    <string name="settings_dark_mode">डार्क मोड</string>
+    <string name="settings_language">ऐप भाषा</string>
+    <string name="settings_currency">डिफ़ॉल्ट मुद्रा</string>
+    <string name="settings_date_format">दिनांक प्रारूप</string>
+    <string name="settings_invoice_prefix">इनवॉइस नंबर उपसर्ग</string>
+    <string name="settings_invoice_tax">डिफ़ॉल्ट कर दर (GST %)</string>
+    <string name="settings_security">सुरक्षा और प्रमाणीकरण</string>
+    <string name="settings_passcode">पिन पासकोड सक्षम करें</string>
+    <string name="settings_biometrics">बायोमेट्रिक लॉगिन सक्षम करें</string>
+    <string name="settings_company_branding">कंपनी सेटिंग्स और ब्रांडिंग</string>
+    <string name="settings_notif_pref">अधिसूचना प्राथमिकताएँ</string>
+    <string name="settings_notif_tasks">कार्य की समय सीमा और अनुस्मारक</string>
+    <string name="settings_notif_payments">भुगतान और अतिदेय इनवॉइस</string>
+    <string name="settings_notif_followups">सीआरएम क्लाइंट फ़ॉलो-अप</string>
+    <string name="settings_notif_renewals">डोमेन और होस्टिंग नवीनीकरण</string>
+    <string name="settings_role_sim">सिम्युलेटेड एक्सेस भूमिका</string>
+    <string name="settings_backup">डेटाबेस बैकअप सेटिंग्स</string>
+    
+    <!-- Roles -->
+    <string name="role_super_admin">सुपर एडमिन (पूर्ण पहुंच)</string>
+    <string name="role_admin">एडमिन (सभी व्यावसायिक संचालन)</string>
+    <string name="role_sales">बिक्री प्रतिनिधि (सीआरएम और उद्धरण)</string>
+    <string name="role_accounts">लेखाकार (इनवॉइस और बहीखाता)</string>
+    <string name="role_pm">परियोजना प्रबंधक (परियोजनाएं और कार्य)</string>
+
+    <!-- Dashboard -->
+    <string name="db_title">कार्यकारी विश्लेषण</string>
+    <string name="db_total_revenue">कुल आय</string>
+    <string name="db_total_outstanding">अतिदेय भुगतान</string>
+    <string name="db_active_projects">सक्रिय कार्यक्षेत्र</string>
+    <string name="db_conversion_rate">लीड रूपांतरण दर</string>
+    <string name="db_profit_margin">औसत लाभ मार्जिन</string>
+    <string name="db_hours_tracked">कुल दर्ज घंटे</string>
+    <string name="db_revenue_trend">मासिक राजस्व प्रवृत्ति</string>
+    <string name="db_outstanding_collections">अतिदेय बनाम एकत्रित</string>
+    <string name="db_project_status">परियोजनाओं की स्थिति वितरण</string>
+    <string name="db_service_popularity">सेवा पैकेजों की लोकप्रियता</string>
+    <string name="db_alerts">डैशबोर्ड अलर्ट और सूचनाएं</string>
+    <string name="db_no_alerts">कोई सक्रिय सूचना नहीं।</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">ग्राहकों, परियोजनाओं, कार्यों, इनवॉइस, क्रेडेंशियल खोजें...</string>
+    <string name="search_no_results">कोई मेल खाने वाला रिकॉर्ड नहीं मिला।</string>
+    <string name="search_results_found">%1$d मेल मिले।</string>
+
+    <!-- Reports -->
+    <string name="reports_title">वित्तीय और परिचालन रिपोर्ट</string>
+    <string name="reports_export">सीएसवी रिपोर्ट निर्यात करें</string>
+    <string name="reports_column_date">दिनांक</string>
+    <string name="reports_column_ref">संदर्भ आईडी</string>
+    <string name="reports_column_client">ग्राहक</string>
+    <string name="reports_column_amount">राशि</string>
+    <string name="reports_column_tax">कर</string>
+    <string name="reports_column_status">स्थिति</string>
+    <string name="reports_tab_revenue">राजस्व लॉग</string>
+    <string name="reports_tab_outstanding">अवैतनिक बहीखाता</string>
+    <string name="reports_tab_renewals">नवीनीकरण सूची</string>
+    <string name="reports_filter_client">ग्राहक द्वारा फ़िल्टर करें</string>
+    <string name="reports_filter_project">परियोजना द्वारा फ़िल्टर करें</string>
+    <string name="reports_filter_status">स्थिति द्वारा फ़िल्टर करें</string>
+    
+    <!-- General UI -->
+    <string name="btn_save">परिवर्तन सहेजें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_close">बंद करें</string>
+    <string name="status_loading">लोड हो रहा है...</string>
+    <string name="status_error">एक त्रुटि हुई।</string>
+    <string name="empty_state">कोई डेटा उपलब्ध नहीं है।</string>
+    <string name="permission_denied">अनुमति अस्वीकृत। आपकी भूमिका में इस सुविधा तक पहुंच नहीं है।</string>
+</resources>

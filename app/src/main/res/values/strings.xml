@@ -1,3 +1,83 @@
 <resources>
     <string name="app_name">AgencyOS</string>
+    
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_workspaces">Workspaces</string>
+    <string name="nav_financials">Financials</string>
+    <string name="nav_search">Global Search</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Application Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_language">App Language</string>
+    <string name="settings_currency">Default Currency</string>
+    <string name="settings_date_format">Date Format</string>
+    <string name="settings_invoice_prefix">Invoice Number Prefix</string>
+    <string name="settings_invoice_tax">Default Tax Rate (GST %)</string>
+    <string name="settings_security">Security &amp; Authentication</string>
+    <string name="settings_passcode">Enable PIN Passcode</string>
+    <string name="settings_biometrics">Enable Biometric Login</string>
+    <string name="settings_company_branding">Company Settings &amp; Branding</string>
+    <string name="settings_notif_pref">Notification Preferences</string>
+    <string name="settings_notif_tasks">Task Deadlines &amp; Reminders</string>
+    <string name="settings_notif_payments">Payment &amp; Overdue Invoices</string>
+    <string name="settings_notif_followups">CRM Client Follow-ups</string>
+    <string name="settings_notif_renewals">Domain &amp; Hosting Renewals</string>
+    <string name="settings_role_sim">Simulated Access Role</string>
+    <string name="settings_backup">Database Backup Settings</string>
+    
+    <!-- Roles -->
+    <string name="role_super_admin">Super Admin (Full Access)</string>
+    <string name="role_admin">Admin (All Business Operations)</string>
+    <string name="role_sales">Sales Representative (CRM &amp; Quotes)</string>
+    <string name="role_accounts">Accountant (Invoices &amp; Ledger)</string>
+    <string name="role_pm">Project Manager (Projects &amp; Tasks)</string>
+
+    <!-- Dashboard -->
+    <string name="db_title">Executive Analytics</string>
+    <string name="db_total_revenue">Total Revenue</string>
+    <string name="db_total_outstanding">Outstanding Payments</string>
+    <string name="db_active_projects">Active Workspaces</string>
+    <string name="db_conversion_rate">Lead Conversion Rate</string>
+    <string name="db_profit_margin">Avg Profit Margin</string>
+    <string name="db_hours_tracked">Total Logged Hours</string>
+    <string name="db_revenue_trend">Revenue Monthly Trend</string>
+    <string name="db_outstanding_collections">Outstanding vs. Collected</string>
+    <string name="db_project_status">Projects Status Distribution</string>
+    <string name="db_service_popularity">Service Packages Popularity</string>
+    <string name="db_alerts">Dashboard Alerts &amp; Notifications</string>
+    <string name="db_no_alerts">No active notifications.</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Search clients, projects, tasks, invoices, credentials...</string>
+    <string name="search_no_results">No matching records found.</string>
+    <string name="search_results_found">%1$d matches found.</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Financial &amp; Operational Reports</string>
+    <string name="reports_export">Export CSV Report</string>
+    <string name="reports_column_date">Date</string>
+    <string name="reports_column_ref">Ref ID</string>
+    <string name="reports_column_client">Client</string>
+    <string name="reports_column_amount">Amount</string>
+    <string name="reports_column_tax">Tax</string>
+    <string name="reports_column_status">Status</string>
+    <string name="reports_tab_revenue">Revenue Log</string>
+    <string name="reports_tab_outstanding">Unpaid Ledger</string>
+    <string name="reports_tab_renewals">Renewals List</string>
+    <string name="reports_filter_client">Filter by Client</string>
+    <string name="reports_filter_project">Filter by Project</string>
+    <string name="reports_filter_status">Filter by Status</string>
+    
+    <!-- General UI -->
+    <string name="btn_save">Save Changes</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_close">Close</string>
+    <string name="status_loading">Loading...</string>
+    <string name="status_error">An error occurred.</string>
+    <string name="empty_state">No data available.</string>
+    <string name="permission_denied">Permission Denied. Your role does not have access to this feature.</string>
 </resources>

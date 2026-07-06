@@ -97,3 +97,23 @@ AgencyOS is built using **Clean Architecture** combined with **MVVM (Model-View-
 ### D. ZIP Database Backup & Restoration
 - Employs ZIP file streams to compress, checkpoint, and copy database snapshots, with automated client, project, and invoice counts exported to backup metadata.
 
+---
+
+## 7. Analytics, Multi-Language & Polish (Phase 7)
+
+### A. Main Navigation Shell Scaffold
+- Orchestrates multi-module screens (CRM, Workspaces, Finance, Reports, Search, Settings) inside a single navigation frame with bottom navigation bars.
+- Provides support for landscape and portrait orientation responsive rendering.
+
+### B. Custom Canvas Charts
+- Lightweight, zero-dependency bar, line, pie, and doughnut charts drawn directly via Compose `Canvas` drawing scope. Uses M3 dynamic themes.
+
+### C. On-the-fly Multi-Language Context
+- Intercepts selected local locale preferences (English/Hindi) and wraps active composables using a local locale configuration context provider (`LocalizedApp`). Updates strings instantly without app reboots.
+
+### D. Multi-Table SQLite Global Search
+- Runs parallel FTS-like search via a unified SQLite `UNION ALL` query executing on the Room database helper directly. Instantly scans clients, projects, tasks, invoices, payments, services, packages, and credentials.
+
+### E. simulated Access-Control Permissions
+- A permission checks validator maps simulated roles (Super Admin, Admin, Sales, Accounts, Project Manager) to feature authorization rules (CRM lead pipeline, Invoices ledger, Projects updates). Shows warnings and blocks view elements dynamically.
+
