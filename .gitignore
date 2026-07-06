@@ -1,0 +1,36 @@
+*.iml
+.gradle
+/local.properties
+/.idea/workspace.xml
+/.idea/tasks.xml
+/.idea/assetWizardSettings.xml
+/.idea/modules.xml
+/.idea/runConfigurations.xml
+/.idea/caches
+/.idea/libraries
+/.idea/navigation
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.apk
+*.apks
+*.aab
+*.keystore
+*.jks
+.navigation/
+
+# Gradle Wrapper
+!gradle-wrapper.jar
+
+# Crashlytics/Firebase properties
+mockable-android-*.jar
+
+# Android Studio logs
+*.log
+
+# OS generated files
+ehthumbs.db
+Thumbs.db

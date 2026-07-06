@@ -1,0 +1,44 @@
+package com.example.agencyos.core.database.di
+
+import android.content.Context
+import com.example.agencyos.core.database.AgencyOSDatabase
+import com.example.agencyos.core.database.dao.AuditLogDao
+import com.example.agencyos.core.database.dao.CompanyDao
+import com.example.agencyos.core.database.dao.UserDao
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+
+    @Provides
+    @Singleton
+    fun provideDatabase(
+        @ApplicationContext context: Context
+    ): AgencyOSDatabase {
+        return AgencyOSDatabase.getDatabase(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideCompanyDao(database: AgencyOSDatabase): CompanyDao {
+        return database.companyDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserDao(database: AgencyOSDatabase): UserDao {
+        return database.userDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAuditLogDao(database: AgencyOSDatabase): AuditLogDao {
+        return database.auditLogDao()
+    }
+}
