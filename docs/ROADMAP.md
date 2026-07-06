@@ -45,12 +45,12 @@ AgencyOS will be built incrementally through 7 structured phases. Each phase rep
 - [x] Partial payment allocations ledger postings.
 - [x] ESC/POS 58mm/80mm print template formats.
 
-## Phase 6: OCR, Thermal Printing & Vault
+## Phase 6: OCR, Thermal Printing & Vault (Completed)
 *Target: Physical Integrations & Secure Key Storage*
-- [ ] Secure credentials vault.
-- [ ] ESC/POS Bluetooth Thermal Printing utility.
-- [ ] Google ML Kit business card scanner OCR.
-- [ ] Backup/Restore utility (JSON / compressed file format).
+- [x] Secure credentials vault.
+- [x] ESC/POS Bluetooth Thermal Printing utility.
+- [x] Google ML Kit business card scanner OCR.
+- [x] Backup/Restore utility (JSON / compressed file format).
 
 ## Phase 7: Analytics, Multi-Language & Polish
 *Target: Global Settings & Verification*

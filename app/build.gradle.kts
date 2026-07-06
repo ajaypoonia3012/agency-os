@@ -58,6 +58,7 @@ dependencies {
     implementation(project(":features:crm"))
     implementation(project(":features:project"))
     implementation(project(":features:finance"))
+    implementation(project(":features:vault"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))

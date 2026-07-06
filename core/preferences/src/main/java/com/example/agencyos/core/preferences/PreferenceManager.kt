@@ -148,6 +148,23 @@ class PreferenceManager @Inject constructor(
         }
     }
 
+    override val mockPrinterEnabled: Flow<Boolean> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences[PreferenceKeys.MOCK_PRINTER_ENABLED] ?: false
+        }
+
+    override suspend fun setMockPrinterEnabled(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.MOCK_PRINTER_ENABLED] = enabled
+        }
+    }
+
     override suspend fun clearSession() {
         dataStore.edit { preferences ->
             preferences.remove(PreferenceKeys.SESSION_USER_ID)

@@ -2,6 +2,17 @@
 
 All notable changes to the AgencyOS project will be documented in this file.
 
+## [1.0.0-alpha04] - 2026-07-06
+
+### Added
+- Phase 6: Physical Integrations & Secure Key Storage:
+  - Secure credentials vault with local AES encryption (CryptoEngine), strength checking meter, and password generator.
+  - Custom dropdown menus for project filtering and credential type assignment (e.g. WordPress, FTP, SSH, Cloudflare, Registrar, SMTP, Hosting).
+  - ESC/POS Bluetooth Thermal Printing integration with Mock printer settings toggle.
+  - Google ML Kit business card OCR contact scanner to parse and convert business card data into CRM Leads.
+  - Compressed ZIP database backup and restore routines with checkpoint updates and metadata counts.
+  - Unit tests verifying OCR, ZIP backup/restore flows, and password strength checks.
+
 ## [1.0.0-alpha01] - 2026-07-06
 
 ### Added

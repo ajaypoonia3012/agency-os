@@ -79,3 +79,21 @@ AgencyOS is built using **Clean Architecture** combined with **MVVM (Model-View-
 
 ### C. POS Printing Engine
 - Formats ESC/POS receipts (58mm/80mm) and generates templates ready for local thermal printers.
+
+---
+
+## 6. OCR, Thermal Printing & Vault (Phase 6)
+
+### A. Secure Credentials Vault
+- Encrypted password storage using `:core:security` AES cryptographic helper routines (CryptoEngine) to protect credentials (WordPress, FTP, hosting databases, etc.).
+- Integrates a customizable password generator and strength check meter.
+
+### B. Thermal Printing Integration
+- Adapts local ESC/POS thermal printing layouts and writes to Bluetooth thermal receipt printers via Serial Port Profile (SPP) UUID streams.
+
+### C. ML Kit OCR Card Scanning
+- Utilizes Google ML Kit Text Recognition API to parse business cards and automatically extract name, email, website, and phone number fields to seed CRM leads.
+
+### D. ZIP Database Backup & Restoration
+- Employs ZIP file streams to compress, checkpoint, and copy database snapshots, with automated client, project, and invoice counts exported to backup metadata.
+

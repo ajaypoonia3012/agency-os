@@ -12,4 +12,5 @@ object PreferenceKeys {
     val BIOMETRICS_ENABLED = booleanPreferencesKey("biometrics_enabled")
     val PIN_HASH = stringPreferencesKey("pin_hash")
     val PASSCODE_ENABLED = booleanPreferencesKey("passcode_enabled")
+    val MOCK_PRINTER_ENABLED = booleanPreferencesKey("mock_printer_enabled")
 }

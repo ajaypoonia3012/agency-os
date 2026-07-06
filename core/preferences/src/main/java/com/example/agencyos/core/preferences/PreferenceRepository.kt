@@ -24,5 +24,8 @@ interface PreferenceRepository {
     val passcodeEnabled: Flow<Boolean>
     suspend fun setPasscodeEnabled(enabled: Boolean)
 
+    val mockPrinterEnabled: Flow<Boolean>
+    suspend fun setMockPrinterEnabled(enabled: Boolean)
+
     suspend fun clearSession()
 }
