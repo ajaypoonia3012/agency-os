@@ -16,16 +16,27 @@ import com.example.agencyos.core.database.dao.ClientDao
 
 import com.example.agencyos.core.database.dao.ProjectDao
 
+import com.example.agencyos.core.database.AndroidDatabaseFactory
+import com.example.agencyos.core.database.PlatformDatabaseFactory
+
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideDatabase(
+    fun providePlatformDatabaseFactory(
         @ApplicationContext context: Context
+    ): PlatformDatabaseFactory {
+        return AndroidDatabaseFactory(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDatabase(
+        factory: PlatformDatabaseFactory
     ): AgencyOSDatabase {
-        return AgencyOSDatabase.getDatabase(context)
+        return factory.createDatabase()
     }
 
     @Provides

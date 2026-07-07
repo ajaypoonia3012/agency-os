@@ -21,7 +21,8 @@ data class SystemNotification(
 
 @Singleton
 class NotificationManager @Inject constructor(
-    private val eventBus: EventBus
+    private val eventBus: EventBus,
+    private val notificationHandler: PlatformNotificationHandler
 ) {
     private val _notifications = MutableSharedFlow<SystemNotification>(extraBufferCapacity = 32)
     val notifications: SharedFlow<SystemNotification> = _notifications.asSharedFlow()
@@ -71,6 +72,7 @@ class NotificationManager @Inject constructor(
 
         notification?.let {
             _notifications.emit(it)
+            notificationHandler.showNotification(it.title, it.message)
         }
     }
 }

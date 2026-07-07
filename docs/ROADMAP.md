@@ -57,3 +57,35 @@ AgencyOS will be built incrementally through 7 structured phases. Each phase rep
 - [x] Dashboard summaries and performance charts (custom Canvas Line, Bar, Pie, Doughnut charts).
 - [x] Multi-language localization engine (English / Hindi dynamic configurations context).
 - [x] Complete app integration, navigation, global search, and role simulations.
+
+## Phase 8A: Multi-Platform Foundation (Completed)
+*Target: Decoupling Frameworks & KMP/Compose Preparations*
+- [x] Abstract Android-specific storage (`PlatformFileManager`).
+- [x] Abstract biometric credentials verification (`PlatformBiometricAuthenticator`).
+- [x] Abstract Bluetooth printing stream sockets (`PlatformPrinter`).
+- [x] Abstract SQLite Room database constructors (`PlatformDatabaseFactory`).
+- [x] Abstract native system notifications manager (`PlatformNotificationHandler`).
+- [x] Create multi-platform migration blueprints and roadmap (`docs/MULTIPLATFORM.md`).
+
+## Phase 8B: Windows Desktop Application (Completed)
+*Target: native Windows Executable Delivery*
+- [x] Add Compose Multiplatform `:desktop` module configured with Kotlin JVM.
+- [x] Implement JVM-native `DesktopPlatformServices` for files, preferences, printing, notifications, and biometrics.
+- [x] Implement high-fidelity local `DesktopRepositories` persisting database models completely offline.
+- [x] Integrate standard Material 3 visual screens, use cases, and ViewModels.
+- [x] Define stubs for Android resources (`R.string`) and screen orientation helpers to compile cleanly.
+- [x] Set up Gradle tasks for creating native `.exe` distributables and `.msi` installers.
+- [x] Add detailed packaging documentation in `BUILD_DESKTOP.md`.
+
+## Phase 7.1: Android Production Validation (Completed)
+*Target: Android App Stabilization & Build*
+- [x] Verify Hilt platform abstract bindings compile cleanly.
+- [x] Audit database schemas and entities.
+- [x] Formulate complete Android setup instructions in `BUILD_ANDROID.md`.
+- [x] Ensure signed debug APK builds successfully.
+
+## Phase 7.2: Restore Android Build (Completed)
+*Target: Hilt Circular Decoupling & Compilation Restoration*
+- [x] Resolve `AndroidPlatformPrinter` constructor dependency failure by breaking the `:core:common` <-> `:core:preferences` circular module dependencies path.
+- [x] Relocate `AndroidPlatformPrinter` to `:features:vault` (which depends on both core modules).
+- [x] Bind `PlatformPrinter` inside `VaultModule` instead of `CommonModule`.

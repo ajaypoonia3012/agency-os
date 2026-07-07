@@ -1,12 +1,10 @@
 package com.example.agencyos.features.vault.data.repository
 
-import android.annotation.SuppressLint
-import android.bluetooth.BluetoothAdapter
-import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.net.Uri
 import android.util.Log
 import com.example.agencyos.core.common.result.Result
+import com.example.agencyos.core.common.printing.PlatformPrinter
 import com.example.agencyos.core.database.AgencyOSDatabase
 import com.example.agencyos.core.preferences.PreferenceRepository
 import com.example.agencyos.features.vault.domain.model.BackupMetaData
@@ -16,14 +14,13 @@ import com.example.agencyos.features.vault.domain.repository.VaultRepository
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.util.UUID
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
@@ -31,71 +28,40 @@ import javax.inject.Inject
 import kotlin.coroutines.resume
 
 class VaultRepositoryImpl @Inject constructor(
-    private val context: Context,
+    @ApplicationContext private val context: Context,
     private val db: AgencyOSDatabase,
-    private val preferences: PreferenceRepository
+    private val preferences: PreferenceRepository,
+    private val platformPrinter: PlatformPrinter
 ) : VaultRepository {
 
     companion object {
         private const val TAG = "VaultRepository"
-        private val SPP_UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
     }
 
-    private val bluetoothManager: BluetoothManager? by lazy {
-        context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
-    }
-
-    private val bluetoothAdapter: BluetoothAdapter? by lazy {
-        bluetoothManager?.adapter
-    }
-
-    @SuppressLint("MissingPermission")
     override suspend fun getPairedPrinters(): List<BluetoothPrinter> {
-        return try {
-            val bondedDevices = bluetoothAdapter?.bondedDevices
-            bondedDevices?.map { device ->
+        return platformPrinter.getPairedPrinters().map {
+            BluetoothPrinter(
+                name = it.name,
+                macAddress = it.macAddress,
+                isBonded = it.isBonded
+            )
+        }
+    }
+
+    override fun scanForPrinters(): Flow<List<BluetoothPrinter>> {
+        return platformPrinter.scanForPrinters().map { list ->
+            list.map {
                 BluetoothPrinter(
-                    name = device.name ?: "Unknown",
-                    macAddress = device.address,
-                    isBonded = true
+                    name = it.name,
+                    macAddress = it.macAddress,
+                    isBonded = it.isBonded
                 )
-            } ?: emptyList()
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to get paired printers", e)
-            emptyList()
+            }
         }
     }
 
-    override fun scanForPrinters(): Flow<List<BluetoothPrinter>> = flow {
-        // Return paired printers as a quick flow fallback
-        emit(getPairedPrinters())
-    }
-
-    @SuppressLint("MissingPermission")
     override suspend fun printData(macAddress: String, data: ByteArray): Result<Unit> {
-        val isMock = preferences.mockPrinterEnabled.first()
-        if (isMock) {
-            val content = String(data, Charsets.UTF_8)
-            Log.d("MockThermalPrinter", "\n=== PRINT START ===\n$content\n=== PRINT END ===\n")
-            return Result.Success(Unit)
-        }
-
-        if (bluetoothAdapter == null || !bluetoothAdapter!!.isEnabled) {
-            return Result.Error(Exception("Bluetooth is disabled or unavailable"))
-        }
-
-        return try {
-            val device = bluetoothAdapter!!.getRemoteDevice(macAddress)
-            val socket = device.createRfcommSocketToServiceRecord(SPP_UUID)
-            socket.connect()
-            socket.outputStream.write(data)
-            socket.outputStream.flush()
-            socket.close()
-            Result.Success(Unit)
-        } catch (e: Exception) {
-            Log.e(TAG, "Printing failed", e)
-            Result.Error(e)
-        }
+        return platformPrinter.printData(macAddress, data)
     }
 
     override suspend fun createBackup(destinationUri: String): Result<BackupMetaData> {

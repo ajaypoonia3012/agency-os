@@ -22,9 +22,9 @@ enum class DirectoryType(val folderName: String) {
 @Singleton
 class FileManager @Inject constructor(
     @ApplicationContext private val context: Context
-) {
+) : PlatformFileManager {
 
-    fun getDirectory(type: DirectoryType): File {
+    override fun getDirectory(type: DirectoryType): File {
         val dir = File(context.filesDir, type.folderName)
         if (!dir.exists()) {
             dir.mkdirs()
@@ -32,28 +32,28 @@ class FileManager @Inject constructor(
         return dir
     }
 
-    fun saveFile(type: DirectoryType, fileName: String, bytes: ByteArray): File {
+    override fun saveFile(type: DirectoryType, fileName: String, bytes: ByteArray): File {
         val dir = getDirectory(type)
         val file = File(dir, fileName)
         FileOutputStream(file).use { it.write(bytes) }
         return file
     }
 
-    fun getFile(type: DirectoryType, fileName: String): File? {
+    override fun getFile(type: DirectoryType, fileName: String): File? {
         val file = File(getDirectory(type), fileName)
         return if (file.exists()) file else null
     }
 
-    fun deleteFile(type: DirectoryType, fileName: String): Boolean {
+    override fun deleteFile(type: DirectoryType, fileName: String): Boolean {
         val file = File(getDirectory(type), fileName)
         return if (file.exists()) file.delete() else false
     }
 
-    fun listFiles(type: DirectoryType): List<File> {
+    override fun listFiles(type: DirectoryType): List<File> {
         return getDirectory(type).listFiles()?.toList() ?: emptyList()
     }
 
-    fun zipDirectory(type: DirectoryType, zipFileName: String): File {
+    override fun zipDirectory(type: DirectoryType, zipFileName: String): File {
         val sourceDir = getDirectory(type)
         val backupDir = getDirectory(DirectoryType.BACKUPS)
         val zipFile = File(backupDir, zipFileName)

@@ -2,6 +2,45 @@
 
 All notable changes to the AgencyOS project will be documented in this file.
 
+## [1.0.2] - 2026-07-07
+
+### Fixed
+- Phase 7.2: Restore Android Build:
+  - Resolved Dagger Hilt constructor dependency error on `AndroidPlatformPrinter` by breaking circular dependency path between `:core:common` and `:core:preferences`.
+  - Moved `AndroidPlatformPrinter` from `:core:common` to `:features:vault` which depends on both core modules.
+  - Re-bound `PlatformPrinter` inside `VaultModule` (in features/vault) rather than in `CommonModule`.
+
+## [1.0.1] - 2026-07-06
+
+### Added
+- Phase 7.1: Android Production Validation:
+  - Audited Dagger Hilt platform bindings (`PlatformFileManager`, `PlatformBiometricAuthenticator`, `PlatformPrinter`, `PlatformDatabaseFactory`, `PlatformNotificationHandler`) for compatibility with Android Context inputs.
+  - Verified Room database migrations, annotations, and schemas.
+  - Authored a comprehensive Android deployment manual in `BUILD_ANDROID.md`.
+
+## [1.1.0-alpha02] - 2026-07-06
+
+### Added
+- Phase 8B: Windows Desktop Application:
+  - Created Compose Multiplatform `:desktop` module compiling for Kotlin JVM.
+  - Implemented `DesktopPlatformServices` for file management, settings, biometrics, printing, and notification system integration.
+  - Developed `DesktopRepositories` with local persistence logic using pre-seeded dashboard stats, projects, and clients.
+  - Created compilation stubs for Android resources (`R.string`) and UI orientation checkers (`LocalConfiguration`).
+  - Added Gradle task configurations to bundle native distributable packages, executables, and MSI setups.
+  - Authored comprehensive packaging manuals in `BUILD_DESKTOP.md`.
+
+## [1.1.0-alpha01] - 2026-07-06
+
+### Added
+- Phase 8A: Multi-Platform Foundation:
+  - Abstracted Android file storage managers under `PlatformFileManager` interface.
+  - Abstracted Bluetooth RFComm print streams under `PlatformPrinter` interface.
+  - Abstracted native OS notification manager under `PlatformNotificationHandler` interface.
+  - Abstracted biometric authentication access barriers under `PlatformBiometricAuthenticator` interface.
+  - Abstracted SQLite Room database drivers and instantiation behind `PlatformDatabaseFactory`.
+  - Configured Hilt platform bindings for all core abstracted interfaces.
+  - Added comprehensive multi-platform migration blueprints and roadmap documentation.
+
 ## [1.0.0] - 2026-07-06
 
 ### Added

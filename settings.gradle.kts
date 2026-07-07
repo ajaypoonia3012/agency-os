@@ -50,3 +50,6 @@ include(":features:crm")
 include(":features:project")
 include(":features:finance")
 include(":features:vault")
+
+// Desktop module
+include(":desktop")

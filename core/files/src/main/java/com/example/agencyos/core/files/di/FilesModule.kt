@@ -2,6 +2,7 @@ package com.example.agencyos.core.files.di
 
 import android.content.Context
 import com.example.agencyos.core.files.FileManager
+import com.example.agencyos.core.files.PlatformFileManager
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -17,7 +18,7 @@ object FilesModule {
     @Singleton
     fun provideFileManager(
         @ApplicationContext context: Context
-    ): FileManager {
+    ): PlatformFileManager {
         return FileManager(context)
     }
 }

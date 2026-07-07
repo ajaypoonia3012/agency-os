@@ -181,14 +181,26 @@ fun MainContainerScreen(
                                 }
                                 "Projects" -> {
                                     if (mainViewModel.hasAccess("MANAGE_PROJECTS")) {
-                                        ProjectsTabContent(viewModel = projectViewModel)
+                                        ProjectsTabContent(
+                                            clientId = selectedWorkspaceClientId ?: 1L,
+                                            viewModel = projectViewModel,
+                                            onProjectClick = { projId ->
+                                                projectViewModel.loadProjectWorkspace(projId)
+                                                subWorkspaceTab = "Tasks"
+                                            }
+                                        )
                                     } else {
                                         PermissionDeniedScreen()
                                     }
                                 }
                                 "Tasks" -> {
                                     if (mainViewModel.hasAccess("MANAGE_PROJECTS")) {
-                                        TasksTabContent(viewModel = projectViewModel)
+                                        val activeProjState by projectViewModel.activeProjectState.collectAsState()
+                                        val activeProjId = (activeProjState as? com.example.agencyos.core.common.model.UiState.Success)?.data?.id ?: 1L
+                                        TasksTabContent(
+                                            projectId = activeProjId,
+                                            viewModel = projectViewModel
+                                        )
                                     } else {
                                         PermissionDeniedScreen()
                                     }

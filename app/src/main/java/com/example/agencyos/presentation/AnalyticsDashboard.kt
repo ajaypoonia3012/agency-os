@@ -178,7 +178,7 @@ fun ClientDashboardView() {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 MetricCard("Total Clients", "45 Registered", "+4 new this month", Modifier.weight(1f), MaterialTheme.colorScheme.primaryContainer)
-                MetricCard("Active Leads", "18 Pipeline", "4 in Negotiation", Modifier.weight(1f), Modifier.weight(1f), MaterialTheme.colorScheme.tertiaryContainer)
+                MetricCard("Active Leads", "18 Pipeline", "4 in Negotiation", Modifier.weight(1f), MaterialTheme.colorScheme.tertiaryContainer)
             }
         }
 
